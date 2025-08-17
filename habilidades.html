@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habilidades | Antware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Antware</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="habilidades.html">Habilidades</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt="LinkedIn"></a>
+        <a href="https://github.com/" target="_blank" aria-label="GitHub"><img src="assets/github.svg" alt="GitHub"></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="skills">
+      <h2 style="text-align:center;">Habilidades</h2>
+      <div id="neural-net" style="width:100%;height:400px;position:relative;max-width:900px;margin:2rem auto;">
+        <svg id="skills-svg" width="100%" height="100%" viewBox="0 0 900 400" style="position:absolute;top:0;left:0;"></svg>
+        <div class="skill-node" style="left:60px;top:180px;" title="Desarrollo Web">
+          <img src="images/html5.png" alt="HTML" style="width:48px;">
+        </div>
+        
+        <div class="skill-node" style="left:400px;top:60px;" title="Redes">
+          <img src="images/linux.png" alt="Redes" style="width:48px;">
+        </div>
+        <div class="skill-node" style="left:600px;top:120px;" title="Ciberseguridad">
+          <img src="images/lock.png" alt="Ciberseguridad" style="width:48px;">
+        </div>
+        <div class="skill-node" style="left:750px;top:220px;" title="Python">
+          <img src="images/python.png" alt="Python" style="width:48px;">
+        </div>
+        <div class="skill-node" style="left:500px;top:320px;" title="SQL">
+          <img src="images/sql.png" alt="SQL" style="width:48px;">
+        </div>
+        <div class="skill-node" style="left:120px;top:320px;" title="Git/GitHub">
+          <img src="images/github.png" alt="GitHub" style="width:48px;background:#fff;border-radius:50%;">
+        </div>
+        <div class="skill-node" style="left:320px;top:200px;" title="VS Code">
+          <img src="images/vscode.png" alt="VS Code" style="width:48px;">
+        </div>
+        <div class="skill-node" style="left:700px;top:60px;" title="Figma">
+          <img src="images/figma.png" alt="Figma" style="width:48px;">
+        </div>
+        <div class="skill-node" style="left:850px;top:320px;" title="n8n / Automatización">
+          <img src="images/n8n.svg" alt="n8n" style="width:48px;">
+        </div>
+
+        <div class="skill-node" style="left:600px;top:320px;" title="Vue">
+          <img src="images/vue.png" alt="Vue" style="width:48px;">
+        </div>
+
+        <div class="skill-node" style="left:220px;top:320px;" title="Inteligencia Artificial">
+          <img src="images/ai.png" alt="IA" style="width:48px;">
+        </div>
+
+        <div class="skill-node" style="left:220px;top:320px;" title="Despliegue">
+          <img src="images/docker.png" alt="IA" style="width:48px;">
+        </div>
+
+        <div class="skill-node" style="left:220px;top:320px;" title="css">
+          <img src="images/css-3.png" alt="CSS" style="width:48px;">
+        </div>
+
+        <div class="skill-node" style="left:220px;top:320px;" title="Js">
+          <img src="images/js.png" alt="IA" style="width:48px;">
+        </div>
+
+      </div>
+    </section>
+    <style>
+      .skill-node {
+        position: absolute;
+        background: #222834cc;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px #005baa55;
+        padding: 10px;
+        transition: transform 0.3s;
+        z-index: 2;
+      }
+      .skill-node:hover {
+        transform: scale(1.15);
+        box-shadow: 0 4px 16px #00a85999;
+      }
+    </style>
+    <script>
+      // Coordenadas de los nodos
+      const nodes = [
+        {x:60, y:180}, // Desarrollo Web
+        {x:220, y:80}, // Soporte Técnico
+        {x:400, y:60}, // Redes
+        {x:600, y:120}, // Ciberseguridad
+        {x:750, y:220}, // Python
+        {x:500, y:320}, // SQL
+        {x:120, y:320}, // Git/GitHub
+        {x:320, y:200}, // VS Code
+        {x:700, y:60}, // Figma
+        {x:850, y:320}, // n8n
+        {x:350, y:320}, // React
+        {x:600, y:320}, // Vue
+        {x:820, y:120}, // ServiceNow
+        {x:220, y:320}  // IA
+      ];
+      // Conexiones entre nodos
+      const links = [
+        [0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,5],[2,4],[0,3],
+        [0,6],[6,13],[13,5],[5,10],[10,11],[11,4],[4,12],[12,9],[9,8],[8,3],[3,7],[7,2],[2,13],[13,7],[7,0]
+      ];
+      const svg = document.getElementById('skills-svg');
+      function drawLinks() {
+        svg.innerHTML = '';
+        links.forEach(([a,b]) => {
+          const n1 = nodes[a], n2 = nodes[b];
+          const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+          line.setAttribute('x1', n1.x+24);
+          line.setAttribute('y1', n1.y+24);
+          line.setAttribute('x2', n2.x+24);
+          line.setAttribute('y2', n2.y+24);
+          line.setAttribute('stroke', '#005baa');
+          line.setAttribute('stroke-width', '3');
+          line.setAttribute('opacity', '0.7');
+          svg.appendChild(line);
+        });
+      }
+      drawLinks();
+      // Animación simple de movimiento
+      let t = 0;
+      setInterval(()=>{
+        t+=0.03;
+        document.querySelectorAll('.skill-node').forEach((el,i)=>{
+          const base = nodes[i];
+          const dx = Math.sin(t+i)*8;
+          const dy = Math.cos(t+i)*8;
+          el.style.left = (base.x+dx)+"px";
+          el.style.top = (base.y+dy)+"px";
+        });
+        // Actualizar líneas
+        drawLinks();
+      },40);
+    </script>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <span>© 2025 Antware — IT Solutions</span>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt="LinkedIn"></a>
+        <a href="https://github.com/" target="_blank" aria-label="GitHub"><img src="assets/github.svg" alt="GitHub"></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

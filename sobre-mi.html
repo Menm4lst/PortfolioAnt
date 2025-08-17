@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre mí | Antware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Antware</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="habilidades.html">Habilidades</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt="LinkedIn"></a>
+        <a href="https://github.com/" target="_blank" aria-label="GitHub"><img src="assets/github.svg" alt="GitHub"></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="about">
+      <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;justify-content:center;">
+        <img src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?auto=format&fit=crop&w=180&q=80" alt="Foto perfil Antware" style="width:120px;height:120px;border-radius:50%;border:3px solid #005baa;box-shadow:0 2px 8px #00a85955;">
+        <div>
+          <h2 class="code-title"><span id="typed-title"></span></h2>
+          <p>Con más de 5 años en el sector IT, he brindado soporte técnico, gestionado infraestructuras, implementado soluciones de ciberseguridad y desarrollado sitios web modernos.</p>
+          <div class="cert-icons" style="display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap;">
+            <div title="Python"><img src="images/python.png" alt="Python" style="width:32px;"></div>
+            <div title="SQL"><img src="images/sql.png" alt="SQL" style="width:32px;"></div>
+            <div title="Front-End"><img src="images/html5.png" alt="HTML5" style="width:32px;"></div>
+            <div title="CSS"><img src="images/css-3.png" alt="CSS" style="width:32px;"></div>
+            <div title="JavaScript"><img src="images/js.png" alt="JavaScript" style="width:32px;"></div>
+            <div title="Redes"><img src="images/linux.png" alt="Redes" style="width:32px;"></div>
+            <div title="Ciberseguridad"><img src="images/lock.png" alt="Ciberseguridad" style="width:32px;"></div>
+            <div title="Git/GitHub"><img src="images/github.png" alt="GitHub" style="width:32px;background:#fff;border-radius:50%;"></div>
+            <div title="VS Code"><img src="images/vscode.png" alt="VS Code" style="width:32px;"></div>
+            <div title="Figma"><img src="images/figma.png" alt="Figma" style="width:32px;"></div>
+            <div title="n8n / Automatización"><img src="images/n8n.svg" alt="n8n" style="width:32px;"></div>
+            <div title="Vue"><img src="images/vue.png" alt="Vue" style="width:32px;"></div>
+            <div title="Despliegue"><img src="images/docker.png" alt="Despliegue" style="width:32px;"></div>
+
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+      var typed = new Typed('#typed-title', {
+        strings: ['<span style="color:#00a859">Sobre mí</span>', '<span style="color:#005baa">&lt;Administrador de Sistemas/&gt;</span>', '<span style="color:#00a859">&lt;Desarrollador Web/&gt;</span>', '<span style="color:#005baa">&lt;Ciberseguridad/&gt;</span>'],
+        typeSpeed: 60,
+        backSpeed: 40,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|'
+      });
+    </script>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <span>© 2025 Antware — IT Solutions</span>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt="LinkedIn"></a>
+        <a href="https://github.com/" target="_blank" aria-label="GitHub"><img src="assets/github.svg" alt="GitHub"></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
